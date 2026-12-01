@@ -7,16 +7,11 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const MODELS = new URL('../models/', import.meta.url);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const dark = () => document.documentElement.dataset.theme === 'dark'; // al-folio's attribute (chroma: bsTheme)
+const dark = () => document.documentElement.dataset.theme === 'dark'; // al-folio's attribute
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const _v = new THREE.Vector3(), _w = new THREE.Vector3();
 
-// Normals creased at 30° (the case's edges sharp, its curves smooth) from the
-// welded mesh the GLB holds (it has no normals: they would quadruple it). Each
-// corner gets the sum of its vertex's faces within 30° of its own; the corners
-// of a vertex with the same normal share one. Run in a worker (a few hundred
-// ms for the robot): the model is drawn flat meanwhile.
 function crease(P, idx, cos = Math.cos(Math.PI / 6)) {
   const nv = P.length / 3, nf = idx.length / 3, nc = idx.length;
   // Each face's normal, area-weighted (F) and unit (U).
