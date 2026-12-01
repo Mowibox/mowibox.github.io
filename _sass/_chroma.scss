@@ -207,6 +207,18 @@ progress::-moz-progress-bar {
       border-radius: 0.5rem;
     }
 
+    // below sm the thumbnail column goes full width: shrink it so badge + thumbnail stack like on desktop
+    @media (max-width: 575.98px) {
+      .abbr {
+        max-width: 7rem;
+        margin-bottom: 0.75rem;
+
+        figure {
+          margin: 0;
+        }
+      }
+    }
+
     // hidden abstract/bibtex boxes had a dashed bg-colored border, visible on glass
     div.abstract.hidden,
     div.bibtex.hidden,
